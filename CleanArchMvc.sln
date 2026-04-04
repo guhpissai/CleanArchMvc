@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36301.6 d17.14
+VisualStudioVersion = 17.14.36301.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchMvc.Domain", "CleanArchMvc.Domain\CleanArchMvc.Domain.csproj", "{A27FC705-2AEA-48B6-987B-F6EDE507378C}"
 EndProject
@@ -12,6 +12,13 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchMvc.Infra.IoC", "CleanArchMvc.Infra.IoC\CleanArchMvc.Infra.IoC.csproj", "{1DD0E373-675F-4C91-A45D-831032DBAA85}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchMvc.WebUI", "CleanArchMvc.WebUI\CleanArchMvc.WebUI.csproj", "{F0335729-2927-4B8E-BB46-DD0E440ACBCB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Itens de Solução", "Itens de Solução", "{380A7511-A354-6D7A-0CC0-8FA1F1BA7B6C}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchMvc.Domain.Tests", "CleanArchMvc.Domain.Tests\CleanArchMvc.Domain.Tests.csproj", "{7D436198-2651-4E23-A7E8-615A1572BDEB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +46,10 @@ Global
 		{F0335729-2927-4B8E-BB46-DD0E440ACBCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F0335729-2927-4B8E-BB46-DD0E440ACBCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F0335729-2927-4B8E-BB46-DD0E440ACBCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D436198-2651-4E23-A7E8-615A1572BDEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D436198-2651-4E23-A7E8-615A1572BDEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D436198-2651-4E23-A7E8-615A1572BDEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D436198-2651-4E23-A7E8-615A1572BDEB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
