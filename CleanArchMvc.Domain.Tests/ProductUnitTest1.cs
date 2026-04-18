@@ -78,6 +78,15 @@ namespace CleanArchMvc.Domain.Tests
                 .WithMessage("Invalid description. Description is required");
         }
 
+
+        [Fact]
+        public void CreateProduct_WithNullImageValue_NullImageValue()
+        {
+            Action action = () => new Product(1, "New Product", "Product Description", 9.99M, 99, null);
+            action.Should()
+                .NotThrow<CleanArchMvc.Domain.Validation.DomainExceptionValidation>();
+        }
+
         [Fact]
         public void CreateProduct_WithInvalidImageLength_DomainExceptionInvalidImageLength()
         {
