@@ -14,7 +14,7 @@ namespace CleanArchMvc.InfraData.EntitiesConfiguration
             builder.HasData(
                 new Category(1, "Material Escolar"),
                 new Category(2, "Eletrônicos"),
-                new Category(1, "Acessórios")
+                new Category(3, "Acessórios")
              );
         }
     }
