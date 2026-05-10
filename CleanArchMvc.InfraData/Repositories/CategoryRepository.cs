@@ -24,7 +24,7 @@ namespace CleanArchMvc.InfraData.Repositories
             return category;
         }
 
-        public async Task<Category> GetByIdAsync(int id)
+        public async Task<Category> GetById(int? id)
         {
             return await _categoryContext.Categories.FindAsync(id);
         }
