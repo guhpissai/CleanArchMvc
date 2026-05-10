@@ -16,7 +16,7 @@ namespace CleanArchMvc.Application.ProductServices
         public ProductService(IProductRepository productRepository, IMapper mapper)
         {
             _mapper = mapper;
-            _productRepository = productRepository;
+            _productRepository = productRepository ?? throw new ArgumentException(nameof(productRepository));
         }
 
         public async Task Add(ProductDTO productDTO)
