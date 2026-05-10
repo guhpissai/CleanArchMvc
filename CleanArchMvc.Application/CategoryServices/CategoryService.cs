@@ -29,7 +29,7 @@ namespace CleanArchMvc.Application.CategoryServices
             return _mapper.Map<IEnumerable<CategoryDTO>>(categoriesEntity);
         }
 
-        public async Task<CategoryDTO> GetCategory(int? id)
+        public async Task<CategoryDTO> GetCategoryById(int? id)
         {
             var categoryEntity = await _categoryRepository.GetById(id);
             return _mapper.Map<CategoryDTO>(categoryEntity);

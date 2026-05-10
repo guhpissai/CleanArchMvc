@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CleanArchMvc.Application.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,12 @@ using System.Threading.Tasks;
 
 namespace CleanArchMvc.Application.Interfaces
 {
-    internal interface IProductService
+    public interface IProductService
     {
+        Task<IEnumerable<ProductDTO>> GetProducts();
+        Task<ProductDTO> GetProductById(int? id);
+        Task Add(ProductDTO productDTO);
+        Task Remove(int? id);
+        Task Update(ProductDTO productDTO);
     }
 }
