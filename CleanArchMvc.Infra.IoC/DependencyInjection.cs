@@ -5,9 +5,11 @@ using CleanArchMvc.Application.ProductServices;
 using CleanArchMvc.Domain.Interfaces;
 using CleanArchMvc.InfraData.Context;
 using CleanArchMvc.InfraData.Repositories;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using System;
 
 namespace CleanArchMvc.Infra.IoC
 {
@@ -26,6 +28,9 @@ namespace CleanArchMvc.Infra.IoC
             services.AddScoped<IProductService, ProductService>();
 
             services.AddAutoMapper(typeof(DomainToDTOMappingProfile));
+
+            var myhandles = AppDomain.CurrentDomain.Load("CleanArchMvc.Application");
+            services.AddMediatR(myhandles);
 
             return services;
         }
