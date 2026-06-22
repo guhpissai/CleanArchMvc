@@ -21,9 +21,11 @@ namespace CleanArchMvc.Application.Products.Handlers
                 ArgumentNullException(nameof(productRepository));
         }
 
-        public Task<Product> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Product> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var product = await _productRepository.GetByIdAsync(request.Id);
+
+            return product;
         }
     }
 }

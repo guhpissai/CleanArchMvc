@@ -15,30 +15,30 @@ namespace CleanArchMvc.Application.DTOs
         [Required(ErrorMessage = "The Name is required")]
         [MinLength(3)]
         [MaxLength(100)]
-        public string Name { get; private set; }
-        
+        public string Name { get; set; }
+
         [Required(ErrorMessage = "The Description is required")]
         [MaxLength(200)]
         [MinLength(5)]
         [DisplayName("Description")]
-        public string Description { get; private set; }
+        public string Description { get; set; }
 
         [Required(ErrorMessage = "The Price is required")]
         [Column(TypeName = "decimal(18,2)")]
         [DisplayFormat(DataFormatString = "{0:C2}")]
         [DataType(DataType.Currency)]
         [DisplayName("Price")]
-        public decimal Price { get; private set; }
+        public decimal Price { get; set; }
 
         [Required(ErrorMessage = "The Stock is required")]
         [Range(1, 9999)]
         [DisplayName("Stock")]
-        public int Stock { get; private set; }
+        public int Stock { get; set; }
 
         [MaxLength(250)]
         [DisplayName("Product Image")]
-        public string Image { get; private set; }
-
+        public string Image { get; set; }
         public int CategoryId { get; set; }
+        public CategoryDTO Category { get; set; }
     }
 }
