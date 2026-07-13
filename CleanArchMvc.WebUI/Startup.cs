@@ -1,4 +1,6 @@
+using CleanArchMvc.Domain.Account;
 using CleanArchMvc.Infra.IoC;
+using CleanArchMvc.InfraData.Identity;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpsPolicy;
@@ -29,7 +31,7 @@ namespace CleanArchMvc.WebUI
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ISeedUserRoleInicial seedRoleUserInicial)
         {
             if (env.IsDevelopment())
             {
@@ -46,6 +48,10 @@ namespace CleanArchMvc.WebUI
 
             app.UseRouting();
 
+            seedRoleUserInicial.SeedRoles();
+            seedRoleUserInicial.SeedUsers();
+
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
