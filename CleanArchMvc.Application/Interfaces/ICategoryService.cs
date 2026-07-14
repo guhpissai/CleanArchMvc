@@ -11,7 +11,7 @@ namespace CleanArchMvc.Application.Interfaces
     {
         Task<IEnumerable<CategoryDTO>> GetCategories();
         Task<CategoryDTO> GetCategoryById(int? id);
-        Task Add(CategoryDTO categoryDTO);
+        Task<CategoryDTO> Add(CategoryDTO categoryDTO);
         Task Update(CategoryDTO categoryDTO);
         Task Remove(int? id);
     }

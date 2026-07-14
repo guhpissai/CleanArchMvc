@@ -17,10 +17,13 @@ namespace CleanArchMvc.Application.CategoryServices
             _categoryRepository = categoryRepository;
             _mapper = mapper;
         }
-        public async Task Add(CategoryDTO categoryDTO)
+        public async Task<CategoryDTO> Add(CategoryDTO categoryDTO)
         {
             var categoryEntity = _mapper.Map<Category>(categoryDTO);
-            await _categoryRepository.Create(categoryEntity);
+
+            var createdCategory = await _categoryRepository.Create(categoryEntity);
+
+            return _mapper.Map<CategoryDTO>(createdCategory);
         }
 
         public async Task<IEnumerable<CategoryDTO>> GetCategories()
