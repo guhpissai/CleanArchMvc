@@ -42,14 +42,16 @@ namespace CleanArchMvc.Application.ProductServices
             return _mapper.Map<ProductDTO>(result);
         }
 
-        public async Task Add(ProductDTO productDTO)
+        public async Task<ProductDTO> Add(ProductDTO productDTO)
         {
             var productCreateCommand = _mapper.Map<ProductCreateCommand>(productDTO);
 
             if (productCreateCommand == null)
                 throw new Exception($"Entity could not be load");
 
-            await _meadiator.Send(productCreateCommand);
+            var result = _mapper.Map<ProductDTO>(await _meadiator.Send(productCreateCommand));
+
+            return result;
         }
 
         public async Task Remove(int? id)

@@ -11,7 +11,7 @@ namespace CleanArchMvc.Application.Interfaces
     {
         Task<IEnumerable<ProductDTO>> GetProducts();
         Task<ProductDTO> GetProductById(int? id);
-        Task Add(ProductDTO productDTO);
+        Task<ProductDTO> Add(ProductDTO productDTO);
         Task Remove(int? id);
         Task Update(ProductDTO productDTO);
     }
